@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URDF Viewer - Project Report</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #151b24;
+      --line: #2b3a4d;
+      --text: #e6edf3;
+      --muted: #8ea6c0;
+      --accent: #2f81f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #0d1117 0%, #101826 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    h1, h2 {
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    h1 { font-size: 28px; }
+    h2 { font-size: 20px; color: #d2e6ff; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      margin-right: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #36547a;
+      color: #cfe5ff;
+      background: #162338;
+    }
+    ul { margin: 10px 0 0 18px; }
+    li { margin: 5px 0; }
+    code {
+      background: #0f1620;
+      border: 1px solid #31445b;
+      padding: 1px 5px;
+      border-radius: 6px;
+      color: #d7e7ff;
+    }
+    pre {
+      margin: 10px 0 0;
+      background: #0f1620;
+      border: 1px solid #31445b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      overflow: auto;
+    }
+    .footer {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>URDF Viewer Studio</h1>
+      <p class="muted">
+        A Windows utility for quickly loading URDF / XACRO / XML(MJCF) robot models and validating
+        structure, motion, and collision information without ROS runtime dependencies.
+      </p>
+      <span class="badge">Windows Utility</span>
+      <span class="badge">URDF / XACRO / MJCF</span>
+      <span class="badge">3D Viewer + Joint Control</span>
+    </section>
+
+    <section class="card">
+      <h2>1. Problem</h2>
+      <ul>
+        <li>Model review on Windows often requires extra setup (ROS/Gazebo), which slows quick inspection.</li>
+        <li>Robot developers need a fast local viewer for structure and joint checks during iteration.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Solution</h2>
+      <ul>
+        <li>Standalone desktop viewer with a 3-panel workflow:
+          left (model tree + logs), center (3D viewport), right (XYZ + joints).</li>
+        <li>Supports URDF, XACRO (with fallback), and MJCF/MuJoCo XML.</li>
+        <li>Interactive controls:
+          joint sliders + numeric input, world XYZ sliders + numeric input.</li>
+        <li>Collision visualization and AABB pair detection.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Core Features</h2>
+      <ul>
+        <li>Model parsing: links/joints tree and metadata</li>
+        <li>3D rendering: <code>.stl</code> and <code>.obj</code> mesh support</li>
+        <li>Motion control: revolute/continuous/prismatic joints</li>
+        <li>World transform: robot-wide X/Y/Z translation</li>
+        <li>Collision mode toggle and collision event logs</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Execution</h2>
+      <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python run.py</code></pre>
+      <ul>
+        <li>Viewport controls: left-drag orbit, wheel zoom, right-drag pan</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Technical Notes</h2>
+      <ul>
+        <li>Python + PySide6 based UI</li>
+        <li>OpenGL viewport via pyqtgraph</li>
+        <li>Custom model pipelines for URDF/XACRO and MJCF</li>
+      </ul>
+    </section>
+
+    <div class="footer">URDF Viewer Studio - Submission Report</div>
+  </div>
+</body>
+</html>
+

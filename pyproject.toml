@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urdf-viewer"
+version = "0.1.0"
+description = "Windows utility skeleton for URDF/XACRO/XML preview"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.7",
+    "numpy>=1.26",
+    "numpy-stl>=3.1",
+    "pyqtgraph>=0.13.7",
+    "PyOpenGL>=3.1.7",
+    "xacro>=2.0",
+]
+
+[project.scripts]
+urdf-viewer = "urdf_viewer.app:run_app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
